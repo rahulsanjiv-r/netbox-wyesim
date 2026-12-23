@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-wyesim"
-version = "1.0.0"
+version = "2.0.0"
 description = "Thin read-only NetBox v4.5-v4.8+ plugin embedding wyesim deterministic 3-phase power failover and CSP phase-balance analysis."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1088,6 +1088,97 @@
       ]
     },
     {
+      "id": "ocp-orv3-33kw-shelf",
+      "vendor": "OCP ORv3",
+      "model": "OCP ORv3 33kW 48V DC Power Shelf (6x 5.5kW Rectifier Input)",
+      "slugs": [
+        "ocp-orv3-33kw-shelf"
+      ],
+      "capacity_kva": 34.4,
+      "rated_amps": 60,
+      "neutral_rating_a": 60,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "2x Dual-Feed 3-Phase 400/415V Wye (5+1 Redundant 48V DC Output Busbar)",
+      "datasheet_url": "https://www.opencompute.org/projects/rack-and-power",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 20
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 20
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        }
+      ]
+    },
+    {
       "id": "raritan-px4",
       "vendor": "Raritan",
       "model": "Raritan PX4-55A7I2-C8E7V2",

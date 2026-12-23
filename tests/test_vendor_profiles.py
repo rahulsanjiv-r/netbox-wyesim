@@ -14,6 +14,7 @@ def test_loads_all_seven_vendor_profiles_offline():
         "eaton-emab23",
         "legacy-banked-60a",
         "legrand-pxg-3p32a",
+        "ocp-orv3-33kw-shelf",
         "raritan-px4",
         "servertech-pro4x",
         "vertiv-geist-gu30009l",

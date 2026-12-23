@@ -1,1 +1,1 @@
-netbox-wyesim==1.0.0
+netbox-wyesim==2.0.0

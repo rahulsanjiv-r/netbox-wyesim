@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any, Protocol
 
+from .telemetry_ingestor import extract_pdu_telemetry
 from .vendor_profiles import lookup_outlet_mapping, match_pdu_profile
 
 DEFAULT_PLUGIN_SETTINGS: dict[str, Any] = {
@@ -379,6 +380,7 @@ def extract_rack_topology(
     user: Any,
     *,
     include_planned: bool = True,
+    include_telemetry: bool = True,
     plugin_settings: dict[str, Any] | None = None,
     orm: NetBoxOrmAdapter | None = None,
 ) -> dict[str, Any]:
@@ -605,6 +607,7 @@ def extract_rack_topology(
 
     # 5. Serialize PDUs (with vendor profile enrichment when feed_leg is blank)
     pdus_json: list[dict[str, Any]] = []
+    telemetry_json: list[dict[str, Any]] = []
     pdu_outlet_lookup: dict[tuple[Any, str], tuple[str, str | None]] = {}
     pdu_profile_map: dict[Any, dict[str, Any] | None] = {}
 
@@ -720,6 +723,14 @@ def extract_rack_topology(
                 "outlets": outlets_json,
             }
         )
+        if include_telemetry:
+            sample = extract_pdu_telemetry(
+                pdu_dev,
+                adapter.get_device_config_context(pdu_dev),
+                vendor_name=str(vendor_name or ""),
+            )
+            if sample is not None:
+                telemetry_json.append(sample)
 
     # Resolve parent breaker IDs for cascaded PDUs after all outlets are indexed
     for pdu_entry in pdus_json:
@@ -877,7 +888,27 @@ def extract_rack_topology(
         "unmodeled_nodes": unmodeled_nodes,
         "warnings": warnings,
         "advisories": advisories,
+        "telemetry": telemetry_json,
+        "orv3_busbars": [],
+        "cooling_cdus": [],
     }
+
+
+def _paginate_racks_keyset(
+    racks: list[Any],
+    cursor: int | None,
+    limit: int,
+) -> tuple[list[Any], int, int | None, bool]:
+    """Keyset cursor pagination (ORDER BY pk ASC, pk > cursor) for hyperscale panels/sites."""
+    safe_limit = max(1, min(500, int(limit)))
+    ordered = sorted(racks, key=lambda r: int(r.pk))
+    total = len(ordered)
+    if cursor is not None:
+        ordered = [r for r in ordered if int(r.pk) > int(cursor)]
+    page = ordered[:safe_limit]
+    has_more = len(ordered) > safe_limit
+    next_cursor = int(page[-1].pk) if has_more and page else None
+    return page, total, next_cursor, has_more
 
 
 def extract_power_panel_rollup(
@@ -885,21 +916,26 @@ def extract_power_panel_rollup(
     user: Any,
     *,
     include_planned: bool = True,
+    include_telemetry: bool = True,
+    cursor: int | None = None,
+    limit: int = 50,
     plugin_settings: dict[str, Any] | None = None,
     orm: NetBoxOrmAdapter | None = None,
 ) -> dict[str, Any]:
-    """Extract RBAC-restricted rack topologies fed by a PowerPanel."""
+    """Extract RBAC-restricted rack topologies fed by a PowerPanel with cursor pagination."""
     adapter: NetBoxOrmAdapter = orm if orm is not None else LiveNetBoxOrmAdapter()
     racks = adapter.get_power_panel_racks(power_panel, user)
+    page, total_racks, next_cursor, has_more = _paginate_racks_keyset(racks, cursor, limit)
     rack_payloads = [
         extract_rack_topology(
             rack,
             user,
             include_planned=include_planned,
+            include_telemetry=include_telemetry,
             plugin_settings=plugin_settings,
             orm=adapter,
         )
-        for rack in sorted(racks, key=lambda r: str(getattr(r, "name", r.pk)))
+        for rack in page
     ]
     return {
         "scope": "power_panel",
@@ -907,6 +943,9 @@ def extract_power_panel_rollup(
         "scope_name": power_panel.name,
         "include_planned": bool(include_planned),
         "racks": rack_payloads,
+        "total_racks": total_racks,
+        "next_cursor": next_cursor,
+        "has_more": has_more,
         "warnings": [],
     }
 
@@ -916,21 +955,26 @@ def extract_site_rollup(
     user: Any,
     *,
     include_planned: bool = True,
+    include_telemetry: bool = True,
+    cursor: int | None = None,
+    limit: int = 50,
     plugin_settings: dict[str, Any] | None = None,
     orm: NetBoxOrmAdapter | None = None,
 ) -> dict[str, Any]:
-    """Extract RBAC-restricted rack topologies belonging to a Site."""
+    """Extract RBAC-restricted rack topologies belonging to a Site with cursor pagination."""
     adapter: NetBoxOrmAdapter = orm if orm is not None else LiveNetBoxOrmAdapter()
     racks = adapter.get_site_racks(site, user)
+    page, total_racks, next_cursor, has_more = _paginate_racks_keyset(racks, cursor, limit)
     rack_payloads = [
         extract_rack_topology(
             rack,
             user,
             include_planned=include_planned,
+            include_telemetry=include_telemetry,
             plugin_settings=plugin_settings,
             orm=adapter,
         )
-        for rack in sorted(racks, key=lambda r: str(getattr(r, "name", r.pk)))
+        for rack in page
     ]
     return {
         "scope": "site",
@@ -938,5 +982,8 @@ def extract_site_rollup(
         "scope_name": site.name,
         "include_planned": bool(include_planned),
         "racks": rack_payloads,
+        "total_racks": total_racks,
+        "next_cursor": next_cursor,
+        "has_more": has_more,
         "warnings": [],
     }

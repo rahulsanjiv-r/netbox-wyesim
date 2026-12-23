@@ -27,6 +27,15 @@ def _parse_bool(raw: str | None, default: bool) -> bool:
     return default
 
 
+def _parse_int(raw: str | None, default: int | None = None) -> int | None:
+    if raw is None or raw.strip() == "":
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
 def _get_plugin_cfg() -> dict:
     return {
         **DEFAULT_PLUGIN_SETTINGS,
@@ -58,17 +67,22 @@ class RackTopologyAPIView(APIView):
             request.query_params.get("include_planned"),
             bool(plugin_cfg["include_planned_default"]),
         )
+        include_telemetry = _parse_bool(
+            request.query_params.get("include_telemetry"),
+            True,
+        )
         payload = extract_rack_topology(
             rack,
             request.user,
             include_planned=include_planned,
+            include_telemetry=include_telemetry,
             plugin_settings=plugin_cfg,
         )
         return Response(IntermediateTopologySerializer(payload).data)
 
 
 class PowerPanelTopologyAPIView(APIView):
-    """Read-only RBAC-safe roll-up endpoint for all racks fed by a PowerPanel."""
+    """Read-only RBAC-safe cursor-paginated roll-up endpoint for racks fed by a PowerPanel."""
 
     permission_classes = [IsAuthenticated]
 
@@ -91,17 +105,26 @@ class PowerPanelTopologyAPIView(APIView):
             request.query_params.get("include_planned"),
             bool(plugin_cfg["include_planned_default"]),
         )
+        include_telemetry = _parse_bool(
+            request.query_params.get("include_telemetry"),
+            True,
+        )
+        cursor = _parse_int(request.query_params.get("cursor"), None)
+        limit = _parse_int(request.query_params.get("limit"), 50) or 50
         payload = extract_power_panel_rollup(
             panel,
             request.user,
             include_planned=include_planned,
+            include_telemetry=include_telemetry,
+            cursor=cursor,
+            limit=limit,
             plugin_settings=plugin_cfg,
         )
         return Response(RollupTopologySerializer(payload).data)
 
 
 class SiteTopologyAPIView(APIView):
-    """Read-only RBAC-safe roll-up endpoint for all racks in a Site."""
+    """Read-only RBAC-safe cursor-paginated roll-up endpoint for racks in a Site."""
 
     permission_classes = [IsAuthenticated]
 
@@ -124,10 +147,19 @@ class SiteTopologyAPIView(APIView):
             request.query_params.get("include_planned"),
             bool(plugin_cfg["include_planned_default"]),
         )
+        include_telemetry = _parse_bool(
+            request.query_params.get("include_telemetry"),
+            True,
+        )
+        cursor = _parse_int(request.query_params.get("cursor"), None)
+        limit = _parse_int(request.query_params.get("limit"), 50) or 50
         payload = extract_site_rollup(
             site,
             request.user,
             include_planned=include_planned,
+            include_telemetry=include_telemetry,
+            cursor=cursor,
+            limit=limit,
             plugin_settings=plugin_cfg,
         )
         return Response(RollupTopologySerializer(payload).data)

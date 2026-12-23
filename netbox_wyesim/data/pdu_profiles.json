@@ -1,0 +1,1960 @@
+{
+  "schema_version": "1.0",
+  "license": "CDLA-Permissive-2.0",
+  "profiles": [
+    {
+      "id": "apc-apdu11450me",
+      "vendor": "APC / Schneider",
+      "model": "APC APDU11450ME",
+      "slugs": [
+        "apc-apdu11450me",
+        "apdu11450me",
+        "apc-netshelter-rack-pdu"
+      ],
+      "capacity_kva": 34.6,
+      "rated_amps": 60,
+      "neutral_rating_a": 60,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "IEC 60309 560P6 (3P+N+PE)",
+      "datasheet_url": "https://www.apc.com/us/en/product/APDU11450ME/apc-netshelter-rack-pdu-advanced/",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 20
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 20
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 25,
+          "name": "Outlet 25",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 26,
+          "name": "Outlet 26",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 27,
+          "name": "Outlet 27",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 28,
+          "name": "Outlet 28",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 29,
+          "name": "Outlet 29",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 30,
+          "name": "Outlet 30",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 31,
+          "name": "Outlet 31",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 32,
+          "name": "Outlet 32",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 33,
+          "name": "Outlet 33",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 34,
+          "name": "Outlet 34",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 35,
+          "name": "Outlet 35",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 36,
+          "name": "Outlet 36",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 37,
+          "name": "Outlet 37",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 38,
+          "name": "Outlet 38",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 39,
+          "name": "Outlet 39",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 40,
+          "name": "Outlet 40",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 41,
+          "name": "Outlet 41",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 42,
+          "name": "Outlet 42",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        }
+      ]
+    },
+    {
+      "id": "eaton-emab23",
+      "vendor": "Eaton",
+      "model": "Eaton ePDU G3 Managed EMAB23",
+      "slugs": [
+        "eaton-emab23",
+        "emab23",
+        "eaton-epdu-g3"
+      ],
+      "capacity_kva": 22.1,
+      "rated_amps": 32,
+      "neutral_rating_a": 32,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "IEC 60309 32A (3P+N+E)",
+      "datasheet_url": "https://www.eaton.com/us/en-us/catalog/server-rack-power-distribution-units/eaton-epdu-g3.html",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 16
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 16
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 16
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 16
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 16
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 16
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C19"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C19"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C19"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C19"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19"
+        }
+      ]
+    },
+    {
+      "id": "legacy-banked-60a",
+      "vendor": "Legacy Reference",
+      "model": "Reference Bank-Phased 60A Wye",
+      "slugs": [
+        "legacy-banked-60a",
+        "banked-60a"
+      ],
+      "capacity_kva": 34.5,
+      "rated_amps": 60,
+      "neutral_rating_a": 60,
+      "breaker_tech": "thermal-magnetic",
+      "phase_layout": "banked",
+      "input_plug": "IEC 60309 60A (3P+N+E)",
+      "datasheet_url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B2",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B3",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B4",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B5",
+          "leg": "L3",
+          "rating_a": 20
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 20
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B2",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B2",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B2",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B2",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B2",
+          "leg": "L1",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B3",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B3",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B3",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B3",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B3",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B3",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B4",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B4",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B4",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B4",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B4",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B4",
+          "leg": "L2",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 25,
+          "name": "Outlet 25",
+          "breaker_id": "B5",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 26,
+          "name": "Outlet 26",
+          "breaker_id": "B5",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 27,
+          "name": "Outlet 27",
+          "breaker_id": "B5",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 28,
+          "name": "Outlet 28",
+          "breaker_id": "B5",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 29,
+          "name": "Outlet 29",
+          "breaker_id": "B5",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 30,
+          "name": "Outlet 30",
+          "breaker_id": "B5",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 31,
+          "name": "Outlet 31",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 32,
+          "name": "Outlet 32",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 33,
+          "name": "Outlet 33",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 34,
+          "name": "Outlet 34",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 35,
+          "name": "Outlet 35",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        },
+        {
+          "index": 36,
+          "name": "Outlet 36",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19/C21"
+        }
+      ]
+    },
+    {
+      "id": "legrand-pxg-3p32a",
+      "vendor": "Legrand",
+      "model": "Legrand Xerus PXG 3P 32A",
+      "slugs": [
+        "legrand-pxg-3p32a",
+        "legrand-xerus",
+        "xerus-pxg"
+      ],
+      "capacity_kva": 22.1,
+      "rated_amps": 32,
+      "neutral_rating_a": 32,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "IEC 60309 32A (3P+N+E)",
+      "datasheet_url": "https://www.legrand.com/ecatalogue/rack-power-distribution",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 16
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 16
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 16
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 16
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 16
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 16
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        }
+      ]
+    },
+    {
+      "id": "raritan-px4",
+      "vendor": "Raritan",
+      "model": "Raritan PX4-55A7I2-C8E7V2",
+      "slugs": [
+        "raritan-px4",
+        "px4-55a7i2-c8e7v2",
+        "raritan-px3",
+        "px3-"
+      ],
+      "capacity_kva": 34.5,
+      "rated_amps": 60,
+      "neutral_rating_a": 60,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "IEC 60309 60A (3P+N+E)",
+      "datasheet_url": "https://www.raritan.com/products/power/rack-pdus/px4",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 20
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 20
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 25,
+          "name": "Outlet 25",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 26,
+          "name": "Outlet 26",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 27,
+          "name": "Outlet 27",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 28,
+          "name": "Outlet 28",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 29,
+          "name": "Outlet 29",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 30,
+          "name": "Outlet 30",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 31,
+          "name": "Outlet 31",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 32,
+          "name": "Outlet 32",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 33,
+          "name": "Outlet 33",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 34,
+          "name": "Outlet 34",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 35,
+          "name": "Outlet 35",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        },
+        {
+          "index": 36,
+          "name": "Outlet 36",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19"
+        }
+      ]
+    },
+    {
+      "id": "servertech-pro4x",
+      "vendor": "Server Technology",
+      "model": "Server Technology PRO4X 3P 60A",
+      "slugs": [
+        "servertech-pro4x",
+        "pro4x",
+        "server-technology-pro4x"
+      ],
+      "capacity_kva": 34.6,
+      "rated_amps": 60,
+      "neutral_rating_a": 60,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "IEC 60309 60A (3P+N+E)",
+      "datasheet_url": "https://www.servertech.com/products/pro4x-rack-pdus",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 20
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 20
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 25,
+          "name": "Outlet 25",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 26,
+          "name": "Outlet 26",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 27,
+          "name": "Outlet 27",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 28,
+          "name": "Outlet 28",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 29,
+          "name": "Outlet 29",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 30,
+          "name": "Outlet 30",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 31,
+          "name": "Outlet 31",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 32,
+          "name": "Outlet 32",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 33,
+          "name": "Outlet 33",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15"
+        },
+        {
+          "index": 34,
+          "name": "Outlet 34",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 35,
+          "name": "Outlet 35",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        },
+        {
+          "index": 36,
+          "name": "Outlet 36",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13/C15/C19/C21"
+        }
+      ]
+    },
+    {
+      "id": "vertiv-geist-gu30009l",
+      "vendor": "Vertiv",
+      "model": "Vertiv Geist GU30009L 3P 60A",
+      "slugs": [
+        "vertiv-geist-gu30009l",
+        "gu30009l",
+        "geist-gu30009l",
+        "vertiv-geist"
+      ],
+      "capacity_kva": 34.6,
+      "rated_amps": 60,
+      "neutral_rating_a": 60,
+      "breaker_tech": "hydraulic-magnetic",
+      "phase_layout": "alternating",
+      "input_plug": "IEC 60309 60A (3P+N+E)",
+      "datasheet_url": "https://www.vertiv.com/en-us/products-catalog/critical-power/power-distribution/geist-rack-pdu/",
+      "breakers": [
+        {
+          "id": "B1",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B2",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B3",
+          "leg": "L3",
+          "rating_a": 20
+        },
+        {
+          "id": "B4",
+          "leg": "L1",
+          "rating_a": 20
+        },
+        {
+          "id": "B5",
+          "leg": "L2",
+          "rating_a": 20
+        },
+        {
+          "id": "B6",
+          "leg": "L3",
+          "rating_a": 20
+        }
+      ],
+      "outlet_map": [
+        {
+          "index": 1,
+          "name": "Outlet 1",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 2,
+          "name": "Outlet 2",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 3,
+          "name": "Outlet 3",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 4,
+          "name": "Outlet 4",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19"
+        },
+        {
+          "index": 5,
+          "name": "Outlet 5",
+          "breaker_id": "B1",
+          "leg": "L1",
+          "socket_type": "C19"
+        },
+        {
+          "index": 6,
+          "name": "Outlet 6",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 7,
+          "name": "Outlet 7",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 8,
+          "name": "Outlet 8",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 9,
+          "name": "Outlet 9",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C19"
+        },
+        {
+          "index": 10,
+          "name": "Outlet 10",
+          "breaker_id": "B2",
+          "leg": "L2",
+          "socket_type": "C19"
+        },
+        {
+          "index": 11,
+          "name": "Outlet 11",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 12,
+          "name": "Outlet 12",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 13,
+          "name": "Outlet 13",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 14,
+          "name": "Outlet 14",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C19"
+        },
+        {
+          "index": 15,
+          "name": "Outlet 15",
+          "breaker_id": "B3",
+          "leg": "L3",
+          "socket_type": "C19"
+        },
+        {
+          "index": 16,
+          "name": "Outlet 16",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 17,
+          "name": "Outlet 17",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 18,
+          "name": "Outlet 18",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C13"
+        },
+        {
+          "index": 19,
+          "name": "Outlet 19",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C19"
+        },
+        {
+          "index": 20,
+          "name": "Outlet 20",
+          "breaker_id": "B4",
+          "leg": "L1",
+          "socket_type": "C19"
+        },
+        {
+          "index": 21,
+          "name": "Outlet 21",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 22,
+          "name": "Outlet 22",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 23,
+          "name": "Outlet 23",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C13"
+        },
+        {
+          "index": 24,
+          "name": "Outlet 24",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C19"
+        },
+        {
+          "index": 25,
+          "name": "Outlet 25",
+          "breaker_id": "B5",
+          "leg": "L2",
+          "socket_type": "C19"
+        },
+        {
+          "index": 26,
+          "name": "Outlet 26",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 27,
+          "name": "Outlet 27",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 28,
+          "name": "Outlet 28",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C13"
+        },
+        {
+          "index": 29,
+          "name": "Outlet 29",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19"
+        },
+        {
+          "index": 30,
+          "name": "Outlet 30",
+          "breaker_id": "B6",
+          "leg": "L3",
+          "socket_type": "C19"
+        }
+      ]
+    }
+  ]
+}

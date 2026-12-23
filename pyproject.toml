@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-wyesim"
+version = "0.1.0"
+description = "Thin read-only NetBox v4.5-v4.8+ plugin embedding wyesim deterministic 3-phase power failover and CSP phase-balance analysis."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "rahulsanjiv-r" }]
+keywords = ["netbox", "netbox-plugin", "dcim", "power", "3-phase", "wyesim", "failover"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/rahulsanjiv-r/wyesim"
+Documentation = "https://github.com/rahulsanjiv-r/netbox-wyesim"
+Source = "https://github.com/rahulsanjiv-r/netbox-wyesim"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "django>=5.0",
+  "djangorestframework>=3.15",
+  "ruff>=0.8",
+  "bandit>=1.7",
+  "build>=1.2",
+]
+
+[tool.setuptools.packages.find]
+include = ["netbox_wyesim*"]
+
+[tool.setuptools.package-data]
+netbox_wyesim = [
+  "templates/**/*.html",
+  "static/netbox_wyesim/*",
+  "data/*.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "S"]
+ignore = ["S101", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S106", "S603", "S607"]

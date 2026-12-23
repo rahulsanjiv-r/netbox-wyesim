@@ -1,0 +1,14 @@
+services:
+  netbox:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile-Plugins
+      args:
+        NETBOX_VERSION: ${NETBOX_VERSION:-v4.5}
+    image: netbox-wyesim:local
+    volumes:
+      - ./configuration/plugins.py:/etc/netbox/config/plugins.py:z,ro
+  netbox-worker:
+    image: netbox-wyesim:local
+    volumes:
+      - ./configuration/plugins.py:/etc/netbox/config/plugins.py:z,ro

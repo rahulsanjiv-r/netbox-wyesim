@@ -1,0 +1,6 @@
+ARG NETBOX_VERSION=v4.5
+FROM netboxcommunity/netbox:${NETBOX_VERSION}
+
+COPY . /opt/netbox/plugins/netbox-wyesim/
+RUN /usr/local/bin/uv pip install --python /opt/netbox/venv/bin/python --no-deps /opt/netbox/plugins/netbox-wyesim/ \
+    && SECRET_KEY="build-only-dummy-secret-key" /opt/netbox/venv/bin/python /opt/netbox/netbox/manage.py collectstatic --no-input

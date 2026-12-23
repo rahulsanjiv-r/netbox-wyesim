@@ -1,0 +1,29 @@
+name: Release Wheelhouse
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tooling
+        run: pip install build wheel pip
+      - name: Build wheel & air-gapped wheelhouse
+        run: PYTHON_BIN="$(which python)" ./scripts/build_wheelhouse.sh
+      - name: Publish release artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/netbox_wyesim-*.whl
+            dist/netbox-wyesim-wheelhouse.tar.gz
+            dist/SHA256SUMS.txt

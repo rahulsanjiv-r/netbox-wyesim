@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Wyesim Power Failover</h5>
+  </div>
+  <div class="card-body">
+    <p class="text-muted small mb-2">
+      Read-only 3-phase N-1 failover, neutral harmonic, and CSP phase-balance analysis.
+      Pre-commissioning planning only — validate physical changes with a licensed PE/AHJ.
+    </p>
+    {% if is_rack %}
+      <a href="{% url 'dcim:rack_wyesim' pk=object.pk %}" class="btn btn-sm btn-primary">
+        Open Power Failover Tab
+      </a>
+    {% else %}
+      <a href="{% url 'plugins:netbox_wyesim:overview' %}" class="btn btn-sm btn-outline-primary">
+        View Racks
+      </a>
+    {% endif %}
+  </div>
+</div>

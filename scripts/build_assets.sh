@@ -2,7 +2,13 @@
 set -euo pipefail
 
 PLUGIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WYESIM_DIR="${WYESIM_DIR:-/home/sanjiv/wyesim}"
+if [ -z "${WYESIM_DIR:-}" ]; then
+  if [ -d "${PLUGIN_DIR}/../wyesim" ]; then
+    WYESIM_DIR="$(cd "${PLUGIN_DIR}/../wyesim" && pwd)"
+  else
+    WYESIM_DIR="${HOME}/wyesim"
+  fi
+fi
 
 echo "[1/2] Building embeddable NetBox Vite UI bundle..."
 (

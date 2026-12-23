@@ -1,5 +1,7 @@
 import json
+import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -21,7 +23,26 @@ from .conftest import (
 )
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-WYESIM_ROOT = Path("/home/sanjiv/wyesim")
+
+
+def _resolve_wyesim_root() -> Path | None:
+    """Locate sibling/configured wyesim checkout for cross-language tests."""
+    env_dir = os.environ.get("WYESIM_DIR")
+    candidates: list[Path] = []
+    if env_dir:
+        candidates.append(Path(env_dir))
+    else:
+        candidates.extend(
+            [
+                PLUGIN_ROOT.parent / "wyesim",
+                PLUGIN_ROOT.parent.parent / "wyesim",
+                Path.home() / "wyesim",
+            ]
+        )
+    for cand in candidates:
+        if (cand / "packages" / "core" / "src" / "index.ts").is_file():
+            return cand
+    return None
 
 
 def test_static_bundle_security_and_css_isolation():
@@ -34,12 +55,14 @@ def test_static_bundle_security_and_css_isolation():
     for forbidden in ("eval(", "new Function"):
         assert forbidden not in js_text, f"Forbidden pattern in bundle.js: {forbidden}"
 
-    # Verify our own UI source files never use raw DOM/HTML injection sinks
-    ui_src = WYESIM_ROOT / "packages" / "netbox-ui" / "src"
-    for src_file in sorted(ui_src.rglob("*.ts*")):
-        src_text = src_file.read_text(encoding="utf-8")
-        for sink in ("dangerouslySetInnerHTML", ".innerHTML", "eval(", "new Function", "style={{"):
-            assert sink not in src_text, f"Forbidden sink {sink} in {src_file}"
+    # Verify our own UI source files never use raw DOM/HTML injection sinks when available
+    wyesim_root = _resolve_wyesim_root()
+    if wyesim_root is not None:
+        ui_src = wyesim_root / "packages" / "netbox-ui" / "src"
+        for src_file in sorted(ui_src.rglob("*.ts*")):
+            src_text = src_file.read_text(encoding="utf-8")
+            for sink in ("dangerouslySetInnerHTML", ".innerHTML", "eval(", "new Function", "style={{"):
+                assert sink not in src_text, f"Forbidden sink {sink} in {src_file}"
 
     css_text = css_path.read_text(encoding="utf-8")
     # Every rule selector must be scoped under #wyesim-root (no bare html/body/:root)
@@ -126,6 +149,15 @@ def test_cross_language_contract_python_extractor_to_wyesim_core():
         outlets=[*outlets_a, *outlets_b],
     )
     extracted = extract_rack_topology(rack, FakeUser(), orm=orm)
+    assert extracted["schema_version"] == "1.0"
+    assert len(extracted["feeds"]) == 2
+    assert len(extracted["pdus"]) == 2
+    assert len(extracted["devices"]) == 3
+    assert sum(len(d["psus"]) for d in extracted["devices"]) == 6
+
+    wyesim_root = _resolve_wyesim_root()
+    if wyesim_root is None or shutil.which("npx") is None:
+        return
 
     script = (
         "import { IntermediateTopologySchema, evaluatePreChangeValidation, autoBalanceIntermediateTopology } "
@@ -143,7 +175,7 @@ def test_cross_language_contract_python_extractor_to_wyesim_core():
         input=json.dumps(extracted),
         text=True,
         capture_output=True,
-        cwd=str(WYESIM_ROOT),
+        cwd=str(wyesim_root),
         check=True,
     )
     result = json.loads(proc.stdout.strip().splitlines()[-1])

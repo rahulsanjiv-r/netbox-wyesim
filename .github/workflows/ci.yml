@@ -16,13 +16,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install dev dependencies
         run: pip install -e ".[dev]"
+      - name: Checkout wyesim core for cross-language contract tests
+        run: |
+          git clone --depth 1 https://github.com/rahulsanjiv-r/wyesim.git /tmp/wyesim
+          npm ci --prefix /tmp/wyesim
       - name: Lint (ruff)
         run: ruff check netbox_wyesim tests
       - name: SAST (bandit)
         run: bandit -r netbox_wyesim -ll
       - name: Unit & contract tests (pytest)
+        env:
+          WYESIM_DIR: /tmp/wyesim
         run: pytest -v
       - name: Build & verify wheel + air-gapped wheelhouse
         run: PYTHON_BIN="$(which python)" ./scripts/build_wheelhouse.sh
@@ -45,7 +54,7 @@ jobs:
       - name: Verify plugin imports and registers on NetBox ${{ matrix.netbox_version }}
         run: |
           docker run --rm \
-            -e SECRET_KEY=ci-only-secret-key \
+            -e SECRET_KEY=ci-only-secret-key-0123456789abcdefghijklmnopqrstuvwxyz012345 \
             -e SKIP_SUPERUSER=true \
             netbox-wyesim:${{ matrix.netbox_version }} \
             /opt/netbox/venv/bin/python -c "import netbox_wyesim; print(netbox_wyesim.config.name, netbox_wyesim.config.version)"

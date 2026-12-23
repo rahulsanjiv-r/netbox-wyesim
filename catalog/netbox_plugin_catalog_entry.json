@@ -1,0 +1,14 @@
+{
+  "name": "netbox-wyesim",
+  "description": "Read-only 3-phase PDU N-1 failover, neutral triplen harmonic, and CSP phase-balance pre-change validation plugin for NetBox v4.5-v4.8+ powered by @wyesim/core.",
+  "author": "rahulsanjiv-r",
+  "license": "Apache-2.0",
+  "repo": "https://github.com/rahulsanjiv-r/netbox-wyesim",
+  "homepage": "https://rahulsanjiv-r.github.io/wyesim/",
+  "pypi": "netbox-wyesim",
+  "min_netbox_version": "4.5.0",
+  "max_netbox_version": "4.99.0",
+  "tags": ["dcim", "power", "3-phase", "pdu", "failover", "capacity-planning"],
+  "compatibility": ["4.5", "4.6", "4.7", "4.8"],
+  "disclaimer": "Pre-commissioning electrical planning tool only; not stamped PE/AHJ engineering advice."
+}

@@ -7,9 +7,17 @@
       Read-only 3-phase N-1 failover, neutral harmonic, and CSP phase-balance analysis.
       Pre-commissioning planning only — validate physical changes with a licensed PE/AHJ.
     </p>
-    {% if is_rack %}
+    {% if target_model == "rack" %}
       <a href="{% url 'dcim:rack_wyesim' pk=object.pk %}" class="btn btn-sm btn-primary">
         Open Power Failover Tab
+      </a>
+    {% elif target_model == "powerpanel" %}
+      <a href="{% url 'dcim:powerpanel_wyesim' pk=object.pk %}" class="btn btn-sm btn-primary">
+        Open Panel Roll-Up
+      </a>
+    {% elif target_model == "site" %}
+      <a href="{% url 'dcim:site_wyesim' pk=object.pk %}" class="btn btn-sm btn-primary">
+        Open Site Roll-Up
       </a>
     {% else %}
       <a href="{% url 'plugins:netbox_wyesim:overview' %}" class="btn btn-sm btn-outline-primary">

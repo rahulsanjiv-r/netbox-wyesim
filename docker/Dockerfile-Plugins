@@ -1,6 +1,13 @@
-ARG NETBOX_VERSION=v4.5
+ARG NETBOX_VERSION=v4.7-5.1.2
 FROM netboxcommunity/netbox:${NETBOX_VERSION}
 
+USER root
 COPY . /opt/netbox/plugins/netbox-wyesim/
 RUN /usr/local/bin/uv pip install --python /opt/netbox/venv/bin/python --no-deps /opt/netbox/plugins/netbox-wyesim/ \
-    && SECRET_KEY="build-only-dummy-secret-key" /opt/netbox/venv/bin/python /opt/netbox/netbox/manage.py collectstatic --no-input
+    && cp /etc/netbox/config/plugins.py /tmp/plugins.py.bak \
+    && printf 'PLUGINS = ["netbox_wyesim"]\n' > /etc/netbox/config/plugins.py \
+    && SECRET_KEY="build-only-dummy-secret-key-not-used-at-runtime-0123456789abcdef" \
+       /opt/netbox/venv/bin/python /opt/netbox/netbox/manage.py collectstatic --no-input \
+    && mv /tmp/plugins.py.bak /etc/netbox/config/plugins.py \
+    && chmod -R a+rX /opt/netbox/netbox/static/netbox_wyesim
+USER netbox:root

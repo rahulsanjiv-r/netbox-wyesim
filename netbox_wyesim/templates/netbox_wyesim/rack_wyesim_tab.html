@@ -6,12 +6,12 @@
 <div
   id="wyesim-root"
   data-rack-id="{{ object.pk }}"
-  data-api-url="{% url 'plugins-api:netbox_wyesim-api:rack-topology' pk=object.pk %}"
+  data-api-url="{% if api_url %}{{ api_url }}{% else %}{% url 'plugins-api:netbox_wyesim-api:rack-topology' pk=object.pk %}{% endif %}"
   data-include-planned="{{ include_planned|yesno:'true,false' }}"
   data-default-compliance="{{ default_compliance_profile }}"
 >
-  <div class="card">
-    <div class="card-body">Loading wyesim Power Failover simulator…</div>
+  <div class="ws-card">
+    <div class="ws-card-body">Loading wyesim Power Failover simulator…</div>
   </div>
 </div>
 <script {% if csp_nonce %}nonce="{{ csp_nonce }}"{% endif %} src="{% static 'netbox_wyesim/bundle.js' %}"></script>

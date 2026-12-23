@@ -1,4 +1,8 @@
-from netbox_wyesim.services.topology_extractor import extract_rack_topology
+from netbox_wyesim.services.topology_extractor import (
+    extract_power_panel_rollup,
+    extract_rack_topology,
+    extract_site_rollup,
+)
 
 from .conftest import (
     FakeDevice,
@@ -292,3 +296,37 @@ def test_rbac_redacts_hidden_feed_and_device_without_leaking_or_crashing():
     assert "SECRET-PDU" not in raw_text
     assert payload["feeds"] == []
     assert any(w["code"] == "permission_redacted" for w in payload["warnings"])
+
+
+def test_power_panel_and_site_rollup_extraction():
+    pdu_dt, srv_dt, pdu_role, srv_role = _common_types()
+    site = FakeSite(pk=5, name="HQ-DC")
+    panel = FakePowerPanel(pk=7, name="Panel-Main")
+    r1 = FakeRack(pk=1, name="R01", site=site)
+    r2 = FakeRack(pk=2, name="R02", site=site)
+    f1 = FakePowerFeed(pk=1, name="F1", power_panel=panel, rack=r1, voltage=415, amperage=60)
+    f2 = FakePowerFeed(pk=2, name="F2", power_panel=panel, rack=r2, voltage=415, amperage=60)
+    pdu1 = FakeDevice(
+        pk=10, name="PDU-1", rack=r1, device_type=pdu_dt, role=pdu_role, position=None
+    )
+    in1 = FakePowerPort(pk=100, name="In1", device=pdu1, connected_endpoints=[f1])
+    out1 = FakePowerOutlet(pk=200, name="Outlet 1", device=pdu1, power_port=in1)
+    srv1 = FakeDevice(pk=20, name="srv-1", rack=r1, device_type=srv_dt, role=srv_role, position=1)
+    ps1 = FakePowerPort(
+        pk=101, name="PS1", device=srv1, allocated_draw=900, connected_endpoints=[out1]
+    )
+    orm = FakeNetBoxOrmAdapter(
+        devices=[pdu1, srv1], feeds=[f1, f2], ports=[in1, ps1], outlets=[out1]
+    )
+
+    panel_roll = extract_power_panel_rollup(panel, FakeUser(), orm=orm)
+    assert panel_roll["scope"] == "power_panel"
+    assert len(panel_roll["racks"]) == 2
+
+    site_roll = extract_site_rollup(site, FakeUser(), orm=orm)
+    assert site_roll["scope"] == "site"
+    assert {r["source"]["rack_name"] for r in site_roll["racks"]} == {"R01", "R02"}
+
+    # Restricted user hides feed 2 -> panel rollup omits R02 cleanly
+    panel_restricted = extract_power_panel_rollup(panel, FakeUser(hidden_feed_pks={2}), orm=orm)
+    assert {r["source"]["rack_name"] for r in panel_restricted["racks"]} == {"R01"}

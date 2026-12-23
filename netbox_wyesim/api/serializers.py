@@ -15,3 +15,14 @@ class IntermediateTopologySerializer(serializers.Serializer):
     unmodeled_nodes = serializers.ListField(child=serializers.DictField())
     warnings = serializers.ListField(child=serializers.DictField())
     advisories = serializers.ListField(child=serializers.DictField())
+
+
+class RollupTopologySerializer(serializers.Serializer):
+    """Read-only serializer for PowerPanel and Site multi-rack roll-ups."""
+
+    scope = serializers.CharField()
+    scope_id = serializers.IntegerField()
+    scope_name = serializers.CharField()
+    include_planned = serializers.BooleanField()
+    racks = serializers.ListField(child=serializers.DictField())
+    warnings = serializers.ListField(child=serializers.DictField())

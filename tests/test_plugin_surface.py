@@ -22,11 +22,18 @@ def test_plugin_config_metadata_and_defaults():
 def test_urls_register_model_view_and_api_namespace():
     assert api_urls.app_name == "netbox_wyesim-api"
     assert len(plugin_urls.urlpatterns) == 1
-    assert any(
-        name == "wyesim" and path == "power-failover" for _, name, path, _ in REGISTERED_MODEL_VIEWS
-    )
+    registered = [(m.__name__, name, path) for m, name, path, _ in REGISTERED_MODEL_VIEWS]
+    assert ("Rack", "wyesim", "power-failover") in registered
+    assert ("PowerPanel", "wyesim", "power-failover") in registered
+    assert ("Site", "wyesim", "power-failover") in registered
     assert reverse("plugins-api:netbox_wyesim-api:rack-topology", kwargs={"pk": 42}) == (
         "/api/plugins/wyesim/racks/42/topology/"
+    )
+    assert reverse("plugins-api:netbox_wyesim-api:powerpanel-topology", kwargs={"pk": 7}) == (
+        "/api/plugins/wyesim/power-panels/7/topology/"
+    )
+    assert reverse("plugins-api:netbox_wyesim-api:site-topology", kwargs={"pk": 3}) == (
+        "/api/plugins/wyesim/sites/3/topology/"
     )
 
 
@@ -34,6 +41,7 @@ def test_template_extension_uses_plural_models_iterable():
     assert isinstance(RackPowerFailoverCard.models, list)
     assert "dcim.rack" in RackPowerFailoverCard.models
     assert "dcim.powerpanel" in RackPowerFailoverCard.models
+    assert "dcim.site" in RackPowerFailoverCard.models
 
 
 def test_rack_tab_template_conditional_csp_nonce_and_zero_inline_code():

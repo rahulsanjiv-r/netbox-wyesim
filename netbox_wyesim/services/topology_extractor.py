@@ -37,6 +37,8 @@ class NetBoxOrmAdapter(Protocol):
     def get_netbox_version(self) -> str: ...
     def get_rack_devices(self, rack: Any, user: Any) -> list[Any]: ...
     def get_rack_power_feeds(self, rack: Any, user: Any) -> list[Any]: ...
+    def get_power_panel_racks(self, power_panel: Any, user: Any) -> list[Any]: ...
+    def get_site_racks(self, site: Any, user: Any) -> list[Any]: ...
     def get_power_ports_for_device(self, device: Any, user: Any) -> list[Any]: ...
     def get_power_outlets_for_device(self, device: Any, user: Any) -> list[Any]: ...
     def get_modules_for_device(self, device: Any, user: Any) -> list[Any]: ...
@@ -73,6 +75,26 @@ class LiveNetBoxOrmAdapter:
             PowerFeed.objects.restrict(user, "view").filter(rack=rack).select_related("power_panel")
         )
         return list(qs)
+
+    def get_power_panel_racks(self, power_panel: Any, user: Any) -> list[Any]:
+        from dcim.models import PowerFeed, Rack
+
+        feed_rack_ids = (
+            PowerFeed.objects.restrict(user, "view")
+            .filter(power_panel=power_panel, rack__isnull=False)
+            .values_list("rack_id", flat=True)
+            .distinct()
+        )
+        return list(
+            Rack.objects.restrict(user, "view")
+            .filter(pk__in=list(feed_rack_ids))
+            .select_related("site")
+        )
+
+    def get_site_racks(self, site: Any, user: Any) -> list[Any]:
+        from dcim.models import Rack
+
+        return list(Rack.objects.restrict(user, "view").filter(site=site).select_related("site"))
 
     def get_power_ports_for_device(self, device: Any, user: Any) -> list[Any]:
         from dcim.models import PowerPort
@@ -855,4 +877,66 @@ def extract_rack_topology(
         "unmodeled_nodes": unmodeled_nodes,
         "warnings": warnings,
         "advisories": advisories,
+    }
+
+
+def extract_power_panel_rollup(
+    power_panel: Any,
+    user: Any,
+    *,
+    include_planned: bool = True,
+    plugin_settings: dict[str, Any] | None = None,
+    orm: NetBoxOrmAdapter | None = None,
+) -> dict[str, Any]:
+    """Extract RBAC-restricted rack topologies fed by a PowerPanel."""
+    adapter: NetBoxOrmAdapter = orm if orm is not None else LiveNetBoxOrmAdapter()
+    racks = adapter.get_power_panel_racks(power_panel, user)
+    rack_payloads = [
+        extract_rack_topology(
+            rack,
+            user,
+            include_planned=include_planned,
+            plugin_settings=plugin_settings,
+            orm=adapter,
+        )
+        for rack in sorted(racks, key=lambda r: str(getattr(r, "name", r.pk)))
+    ]
+    return {
+        "scope": "power_panel",
+        "scope_id": power_panel.pk,
+        "scope_name": power_panel.name,
+        "include_planned": bool(include_planned),
+        "racks": rack_payloads,
+        "warnings": [],
+    }
+
+
+def extract_site_rollup(
+    site: Any,
+    user: Any,
+    *,
+    include_planned: bool = True,
+    plugin_settings: dict[str, Any] | None = None,
+    orm: NetBoxOrmAdapter | None = None,
+) -> dict[str, Any]:
+    """Extract RBAC-restricted rack topologies belonging to a Site."""
+    adapter: NetBoxOrmAdapter = orm if orm is not None else LiveNetBoxOrmAdapter()
+    racks = adapter.get_site_racks(site, user)
+    rack_payloads = [
+        extract_rack_topology(
+            rack,
+            user,
+            include_planned=include_planned,
+            plugin_settings=plugin_settings,
+            orm=adapter,
+        )
+        for rack in sorted(racks, key=lambda r: str(getattr(r, "name", r.pk)))
+    ]
+    return {
+        "scope": "site",
+        "scope_id": site.pk,
+        "scope_name": site.name,
+        "include_planned": bool(include_planned),
+        "racks": rack_payloads,
+        "warnings": [],
     }

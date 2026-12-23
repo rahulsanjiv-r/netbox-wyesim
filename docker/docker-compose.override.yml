@@ -4,8 +4,17 @@ services:
       context: ..
       dockerfile: docker/Dockerfile-Plugins
       args:
-        NETBOX_VERSION: ${NETBOX_VERSION:-v4.5}
+        NETBOX_VERSION: ${NETBOX_VERSION:-v4.7-5.1.2}
     image: netbox-wyesim:local
+    ports:
+      - "8000:8080"
+    environment:
+      SKIP_SUPERUSER: "false"
+      SUPERUSER_NAME: "admin"
+      SUPERUSER_EMAIL: "admin@example.com"
+      SUPERUSER_PASSWORD: "admin"
+      SUPERUSER_API_KEY: "wyesimdemo01"
+      SUPERUSER_API_TOKEN: "0123456789abcdef0123456789abcdef01234567"
     volumes:
       - ./configuration/plugins.py:/etc/netbox/config/plugins.py:z,ro
   netbox-worker:

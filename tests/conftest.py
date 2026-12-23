@@ -187,7 +187,15 @@ def _install_netbox_stubs() -> None:
     class Rack:
         objects = _FakeQS([])
 
+    class PowerPanel:
+        objects = _FakeQS([])
+
+    class Site:
+        objects = _FakeQS([])
+
     dcim_models_mod.Rack = Rack
+    dcim_models_mod.PowerPanel = PowerPanel
+    dcim_models_mod.Site = Site
 
     sys.modules.setdefault("netbox", netbox_mod)
     sys.modules.setdefault("netbox.plugins", plugins_mod)
@@ -361,6 +369,34 @@ class FakeNetBoxOrmAdapter:
 
     def get_rack_power_feeds(self, rack: FakeRack, user: FakeUser) -> list[FakePowerFeed]:
         return [f for f in self.feeds if f.rack is rack and self._visible_feed(f, user)]
+
+    def get_power_panel_racks(self, power_panel: FakePowerPanel, user: FakeUser) -> list[FakeRack]:
+        racks: list[FakeRack] = []
+        seen: set[int] = set()
+        for f in self.feeds:
+            if f.power_panel is power_panel and f.rack is not None and self._visible_feed(f, user):
+                if f.rack.pk not in seen:
+                    seen.add(f.rack.pk)
+                    racks.append(f.rack)
+        return racks
+
+    def get_site_racks(self, site: FakeSite, user: FakeUser) -> list[FakeRack]:
+        seen: set[int] = set()
+        racks: list[FakeRack] = []
+        for d in self.devices:
+            if d.rack is not None and d.rack.site is site and d.rack.pk not in seen:
+                seen.add(d.rack.pk)
+                racks.append(d.rack)
+        for f in self.feeds:
+            if (
+                f.rack is not None
+                and f.rack.site is site
+                and self._visible_feed(f, user)
+                and f.rack.pk not in seen
+            ):
+                seen.add(f.rack.pk)
+                racks.append(f.rack)
+        return racks
 
     def get_power_ports_for_device(self, device: FakeDevice, user: FakeUser) -> list[FakePowerPort]:
         if not self._visible_dev(device, user):

@@ -29,7 +29,9 @@ with zipfile.ZipFile(sys.argv[1]) as zf:
 missing = sorted(required - names)
 if missing:
     raise SystemExit(f"ERROR: Missing required assets in wheel: {missing}")
-print("Wheel asset check PASSED:", len(required), "required assets verified.")
+if not any(n.endswith(".dist-info/licenses/NOTICE") for n in names):
+    raise SystemExit("ERROR: Missing .dist-info/licenses/NOTICE inside wheel")
+print("Wheel asset check PASSED:", len(required), "required assets + NOTICE verified.")
 PY
 
 echo "[3/4] Collecting offline wheelhouse..."

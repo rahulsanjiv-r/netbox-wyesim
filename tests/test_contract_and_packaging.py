@@ -38,7 +38,7 @@ def test_static_bundle_security_and_css_isolation():
     ui_src = WYESIM_ROOT / "packages" / "netbox-ui" / "src"
     for src_file in sorted(ui_src.rglob("*.ts*")):
         src_text = src_file.read_text(encoding="utf-8")
-        for sink in ("dangerouslySetInnerHTML", ".innerHTML", "eval(", "new Function"):
+        for sink in ("dangerouslySetInnerHTML", ".innerHTML", "eval(", "new Function", "style={{"):
             assert sink not in src_text, f"Forbidden sink {sink} in {src_file}"
 
     css_text = css_path.read_text(encoding="utf-8")

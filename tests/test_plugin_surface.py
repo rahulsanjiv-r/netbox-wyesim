@@ -73,3 +73,15 @@ def test_rack_tab_template_conditional_csp_nonce_and_zero_inline_code():
     )
     assert "nonce=" not in html_without_nonce
     assert 'data-include-planned="false"' in html_without_nonce
+    assert 'data-netbox-branch=""' in html_without_nonce
+
+    html_with_branch = render_to_string(
+        "netbox_wyesim/rack_wyesim_tab.html",
+        {
+            "object": _RackObj(),
+            "include_planned": True,
+            "default_compliance_profile": "NEC_80",
+            "netbox_branch": "br-ai-pod",
+        },
+    )
+    assert 'data-netbox-branch="br-ai-pod"' in html_with_branch

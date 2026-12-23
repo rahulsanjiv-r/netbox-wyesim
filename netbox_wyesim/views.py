@@ -12,7 +12,26 @@ from utilities.views import ViewTab, register_model_view
 from .services.topology_extractor import DEFAULT_PLUGIN_SETTINGS
 
 
-def _plugin_extra_context(api_url: str) -> dict:
+def _resolve_netbox_branch(request) -> str:
+    """Resolve active netbox-branching schema identifier from headers, request, session, or query."""
+    candidates = [
+        request.headers.get("X-NetBox-Branch") if hasattr(request, "headers") else None,
+        request.META.get("HTTP_X_NETBOX_BRANCH") if hasattr(request, "META") else None,
+        getattr(request, "active_branch", None),
+        request.session.get("branch") if hasattr(request, "session") else None,
+        request.GET.get("branch") if hasattr(request, "GET") else None,
+    ]
+    for item in candidates:
+        if item is None:
+            continue
+        schema_id = getattr(item, "schema_id", None)
+        value = str(schema_id if schema_id is not None else item).strip()
+        if value:
+            return value
+    return ""
+
+
+def _plugin_extra_context(request, api_url: str) -> dict:
     plugin_cfg = {
         **DEFAULT_PLUGIN_SETTINGS,
         **(getattr(settings, "PLUGINS_CONFIG", {}).get("netbox_wyesim", {}) or {}),
@@ -21,6 +40,7 @@ def _plugin_extra_context(api_url: str) -> dict:
         "api_url": api_url,
         "include_planned": bool(plugin_cfg["include_planned_default"]),
         "default_compliance_profile": str(plugin_cfg["default_compliance_profile"]),
+        "netbox_branch": _resolve_netbox_branch(request),
     }
 
 
@@ -39,7 +59,8 @@ class RackWyesimTabView(generic.ObjectView):
 
     def get_extra_context(self, request, instance):
         return _plugin_extra_context(
-            reverse("plugins-api:netbox_wyesim-api:rack-topology", kwargs={"pk": instance.pk})
+            request,
+            reverse("plugins-api:netbox_wyesim-api:rack-topology", kwargs={"pk": instance.pk}),
         )
 
 
@@ -58,10 +79,11 @@ class PowerPanelWyesimTabView(generic.ObjectView):
 
     def get_extra_context(self, request, instance):
         return _plugin_extra_context(
+            request,
             reverse(
                 "plugins-api:netbox_wyesim-api:powerpanel-topology",
                 kwargs={"pk": instance.pk},
-            )
+            ),
         )
 
 
@@ -80,7 +102,8 @@ class SiteWyesimTabView(generic.ObjectView):
 
     def get_extra_context(self, request, instance):
         return _plugin_extra_context(
-            reverse("plugins-api:netbox_wyesim-api:site-topology", kwargs={"pk": instance.pk})
+            request,
+            reverse("plugins-api:netbox_wyesim-api:site-topology", kwargs={"pk": instance.pk}),
         )
 
 

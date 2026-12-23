@@ -9,6 +9,7 @@
   data-api-url="{% if api_url %}{{ api_url }}{% else %}{% url 'plugins-api:netbox_wyesim-api:rack-topology' pk=object.pk %}{% endif %}"
   data-include-planned="{{ include_planned|yesno:'true,false' }}"
   data-default-compliance="{{ default_compliance_profile }}"
+  data-netbox-branch="{{ netbox_branch|default:'' }}"
 >
   <div class="ws-card">
     <div class="ws-card-body">Loading wyesim Power Failover simulator…</div>

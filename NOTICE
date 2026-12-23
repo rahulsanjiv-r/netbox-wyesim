@@ -1,0 +1,15 @@
+netbox-wyesim (WyeSim NetBox Plugin)
+Copyright 2026 Rahul Sanjiv R (rahulsanjiv-r)
+
+This product includes software developed by Rahul Sanjiv R (https://github.com/rahulsanjiv-r/netbox-wyesim),
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin bundles assets derived from WyeSim (https://github.com/rahulsanjiv-r/wyesim),
+also Copyright 2026 Rahul Sanjiv R (rahulsanjiv-r) and licensed under Apache-2.0.
+Bundled vendor PDU profile metadata in netbox_wyesim/data/pdu_profiles.json originates
+from wyesim/catalog/ and is licensed under CDLA-Permissive-2.0.
+
+Engineering Notice:
+netbox-wyesim is a read-only pre-commissioning electrical planning tool for
+informational purposes only. Outputs must be reviewed and validated by a licensed
+Professional Engineer (PE) or Authority Having Jurisdiction (AHJ).

@@ -36,6 +36,20 @@ def _parse_int(raw: str | None, default: int | None = None) -> int | None:
         return default
 
 
+def _parse_limit(raw: str | None, default: int = 50, max_limit: int = 200) -> int:
+    parsed = _parse_int(raw, None)
+    if parsed is None:
+        return default
+    return max(1, min(parsed, max_limit))
+
+
+def _resolve_api_branch(request) -> str:
+    raw = request.headers.get("X-NetBox-Branch") if hasattr(request, "headers") else None
+    if not raw and hasattr(request, "META"):
+        raw = request.META.get("HTTP_X_NETBOX_BRANCH")
+    return str(raw).strip() if raw else ""
+
+
 def _get_plugin_cfg() -> dict:
     return {
         **DEFAULT_PLUGIN_SETTINGS,
@@ -78,6 +92,9 @@ class RackTopologyAPIView(APIView):
             include_telemetry=include_telemetry,
             plugin_settings=plugin_cfg,
         )
+        branch = _resolve_api_branch(request)
+        if branch and isinstance(payload.get("source"), dict):
+            payload["source"]["branch"] = branch
         return Response(IntermediateTopologySerializer(payload).data)
 
 
@@ -110,7 +127,7 @@ class PowerPanelTopologyAPIView(APIView):
             True,
         )
         cursor = _parse_int(request.query_params.get("cursor"), None)
-        limit = _parse_int(request.query_params.get("limit"), 50) or 50
+        limit = _parse_limit(request.query_params.get("limit"))
         payload = extract_power_panel_rollup(
             panel,
             request.user,
@@ -120,6 +137,11 @@ class PowerPanelTopologyAPIView(APIView):
             limit=limit,
             plugin_settings=plugin_cfg,
         )
+        branch = _resolve_api_branch(request)
+        if branch:
+            for rack_payload in payload.get("racks", []):
+                if isinstance(rack_payload.get("source"), dict):
+                    rack_payload["source"]["branch"] = branch
         return Response(RollupTopologySerializer(payload).data)
 
 
@@ -152,7 +174,7 @@ class SiteTopologyAPIView(APIView):
             True,
         )
         cursor = _parse_int(request.query_params.get("cursor"), None)
-        limit = _parse_int(request.query_params.get("limit"), 50) or 50
+        limit = _parse_limit(request.query_params.get("limit"))
         payload = extract_site_rollup(
             site,
             request.user,
@@ -162,4 +184,9 @@ class SiteTopologyAPIView(APIView):
             limit=limit,
             plugin_settings=plugin_cfg,
         )
+        branch = _resolve_api_branch(request)
+        if branch:
+            for rack_payload in payload.get("racks", []):
+                if isinstance(rack_payload.get("source"), dict):
+                    rack_payload["source"]["branch"] = branch
         return Response(RollupTopologySerializer(payload).data)

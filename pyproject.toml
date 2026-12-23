@@ -8,12 +8,12 @@ version = "2.0.0"
 description = "Thin read-only NetBox v4.5-v4.8+ plugin embedding wyesim deterministic 3-phase power failover and CSP phase-balance analysis."
 readme = "README.md"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 authors = [{ name = "rahulsanjiv-r" }]
 keywords = ["netbox", "netbox-plugin", "dcim", "power", "3-phase", "wyesim", "failover"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Framework :: Django",
   "Intended Audience :: System Administrators",
   "Programming Language :: Python :: 3.12",

@@ -39,6 +39,14 @@ async function main() {
   const rackBanner = await page.textContent('#wyesim-root .ws-banner');
   console.log('Rack banner:', rackBanner?.trim().slice(0, 120));
 
+  // Verify zero inline style attributes exist under #wyesim-root (strict CSP)
+  const inlineStyleCount = await page.evaluate(
+    () => document.querySelectorAll('#wyesim-root [style]').length
+  );
+  if (inlineStyleCount !== 0) {
+    throw new Error(`CSP violation risk: found ${inlineStyleCount} inline style attribute(s) under #wyesim-root`);
+  }
+
   // Verify Tabler body overflow wasn't clobbered by plugin CSS
   const bodyOverflow = await page.evaluate(() => getComputedStyle(document.body).overflow);
   if (bodyOverflow === 'hidden') {

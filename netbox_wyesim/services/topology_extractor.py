@@ -268,8 +268,17 @@ def _map_feed_leg(raw_leg: str | None, topology: str) -> str:
 
 def _extract_plug_type(port: Any) -> str | None:
     raw = str(getattr(port, "type", "") or "").upper()
-    for plug in ("C21", "C19", "C15", "C13"):
-        if plug in raw:
+    for token, plug in (
+        ("C22", "C21"),
+        ("C21", "C21"),
+        ("C20", "C19"),
+        ("C19", "C19"),
+        ("C16", "C15"),
+        ("C15", "C15"),
+        ("C14", "C13"),
+        ("C13", "C13"),
+    ):
+        if token in raw:
             return plug
     return None
 

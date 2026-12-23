@@ -5,6 +5,7 @@ from netbox_wyesim.services.telemetry_ingestor import (
     normalize_vendor_telemetry,
 )
 from netbox_wyesim.services.topology_extractor import (
+    _extract_plug_type,
     extract_power_panel_rollup,
     extract_rack_topology,
     extract_site_rollup,
@@ -144,3 +145,17 @@ def test_rollup_keyset_cursor_pagination_and_rbac():
     pr = extract_site_rollup(site, restricted, limit=10, orm=orm)
     assert pr["total_racks"] == 4
     assert [r["source"]["rack_id"] for r in pr["racks"]] == [1, 2, 4, 5]
+
+
+def test_extract_plug_type_maps_netbox_inlet_types():
+    class _Port:
+        def __init__(self, port_type: str):
+            self.type = port_type
+
+    assert _extract_plug_type(_Port("iec-60320-c14")) == "C13"
+    assert _extract_plug_type(_Port("iec-60320-c16")) == "C15"
+    assert _extract_plug_type(_Port("iec-60320-c20")) == "C19"
+    assert _extract_plug_type(_Port("iec-60320-c22")) == "C21"
+    assert _extract_plug_type(_Port("iec-60320-c13")) == "C13"
+    assert _extract_plug_type(_Port("iec-60320-c19")) == "C19"
+    assert _extract_plug_type(_Port("nema-l6-30p")) is None

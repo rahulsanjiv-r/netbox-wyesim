@@ -113,16 +113,20 @@ class Command(BaseCommand):
             )
             if inlet.cable_id is None and feed.cable_id is None:
                 Cable(a_terminations=[feed], b_terminations=[inlet]).save()
-            legs = ["A", "B", "C", "A", "B", "C"]
+            legs = ["A", "B", "C"]
             outlets: list[PowerOutlet] = []
-            for idx in range(1, 13):
+            # Seed 21 outlets covering B1 (1..7), B2 (8..14), B3 (15..21) matching APC APDU11450ME:
+            # 3x C13/C15 + 4x hybrid C13/C15/C19/C21 per branch.
+            for idx in range(1, 22):
+                pos_in_branch = (idx - 1) % 7
+                branch_idx = (idx - 1) // 7
                 out, _ = PowerOutlet.objects.get_or_create(
                     device=pdu,
                     name=f"Outlet {idx}",
                     defaults={
-                        "type": "iec-60320-c19" if idx % 2 == 0 else "iec-60320-c13",
+                        "type": "iec-60320-c19" if pos_in_branch >= 3 else "iec-60320-c13",
                         "power_port": inlet,
-                        "feed_leg": legs[(idx - 1) % 6],
+                        "feed_leg": legs[branch_idx % 3],
                     },
                 )
                 outlets.append(out)
@@ -135,12 +139,14 @@ class Command(BaseCommand):
             if outlet.cable_id is None and port.cable_id is None:
                 Cable(a_terminations=[outlet], b_terminations=[port]).save()
 
-        # Intentionally pack servers onto leg A (B1) so steady-state passes, N-1 trips B1
+        # Intentionally pack 3 active 1000W/PSU servers onto B1 C19 outlets (4, 5, 6):
+        # steady-state ~13.2A (PASS <=16A NEC), N-1 LOSS_FEED_A ~26.3A (FAIL trips B1).
+        # Auto-Balance redistributes across B1/B2/B3 C19 outlets -> 0 trips.
         demo_servers = [
-            ("gpu-node-01", 10, "active", 1200, 0, 0),
-            ("gpu-node-02", 14, "active", 1200, 3, 3),
-            ("gpu-node-03", 18, "active", 1200, 1, 1),
-            ("gpu-node-planned-04", 22, "planned", 1200, 6, 6),
+            ("gpu-node-01", 10, "active", 1000, 3, 3),
+            ("gpu-node-02", 14, "active", 1000, 4, 4),
+            ("gpu-node-03", 18, "active", 1000, 5, 5),
+            ("gpu-node-planned-04", 22, "planned", 1000, 10, 10),
         ]
         for name, pos, status, watts, idx_a, idx_b in demo_servers:
             dev, _ = Device.objects.get_or_create(
@@ -184,7 +190,7 @@ class Command(BaseCommand):
         sw_ps, _ = PowerPort.objects.get_or_create(
             device=sw, name="PS1", defaults={"type": "iec-60320-c14", "allocated_draw": 450}
         )
-        cable_if_free(outlets_a[2], sw_ps)
+        cable_if_free(outlets_a[14], sw_ps)
 
         # Uncabled racked server (surfaces in unmodeled_nodes[])
         Device.objects.get_or_create(

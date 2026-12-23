@@ -1,0 +1,40 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.sqlite3
+
+# Node / Vite
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Air-gapped packaging & archives
+wheelhouse/
+*.whl
+*.tar.gz
+*.zip
+
+# Docker & local env
+.env
+.env.local
+docker/netbox-docker/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*~
